@@ -6,247 +6,146 @@ PImage Facetime;
 PImage Phone;
 
 Table data;
+int totalPlatforms = 0;
 
-DataPoint selectedPoint = null;
-
-// Array of objects
 ArrayList<DataPoint> points = new ArrayList<DataPoint>();
-
 ArrayList<String> dates = new ArrayList<String>();
-int visibleDates = 0;
-
-ArrayList<DataPoint> dayInteractions = new ArrayList<DataPoint>();
-
-int currentInteraction = -1;
 
 String[] days = {
-  "Mon", "Tues", "Wed", "Thur", "Fri",
-  "Sat", "Sun"
+  "Mon", "Tues", "Wed", "Thur", "Fri", "Sat", "Sun"
 };
 
 int[] dayPositions = {75, 225, 375, 525, 675, 825, 975};
 
-
-void setup () {
-  size (1050, 840);
-
+void setup() {
+  
+  size(1050, 840);
+  
   Messages = loadImage("Messages.png");
   Instagram = loadImage("Instagram.png");
   Snapchat = loadImage("Snapchat.png");
   WhatsApp = loadImage("WhatsApp.png");
   Facetime = loadImage("Facetime.png");
   Phone = loadImage("Phone.png");
-
+  
   data = loadTable("data.csv", "header");
-
+  
   for (TableRow row : data.rows()) {
-
+   
+    totalPlatforms++;
+    
     String day = row.getString("Day of week");
     String date = row.getString("Date");
-    if (!dates.contains(date)) {
-      dates.add(date);
-    }
     String time = row.getString("Time");
     String platform = row.getString("Platform");
     String reason = row.getString("Reason");
-
-    // Calculate X position
+    
+    // storing each date once
+    if (!dates.contains(date)) {
+      dates.add(date);
+    }
+    // find x-position for weekday
     float x = 0;
-
+    
     for (int i = 0; i < days.length; i++) {
-      if (day.equals(days[i])) {
-        x = dayPositions[i];
+     
+      if (day.equals(days[i]) || (day.equals("Tues") && days[i].equals("Tues"))) {
+        x =  dayPositions[i];
         break;
       }
     }
-    // Calculate Y position
-    String[] parts = split(time, ':');
-
-    int hour = int(parts[0]);
-    int minute = int(parts[1]);
-
-    float y = (hour + minute / 60.0) * 35;
-
-    //Create object for table row
-    DataPoint point = new DataPoint(x, y, platform, day, date,
-      time, reason);
-
-    points.add(point);
+    DataPoint point = new DataPoint(
+     x, platform, day, date, time, reason);
+     
+     points.add(point);
   }
+  println("Total interactions: " + totalPlatforms); // <-- prints total number of platform interactions
 }
 
-void draw () {
-  background(#F0EDE1);
-
-  drawDayGrid();
-  drawTimeGrid();
-
-  displayVisibleDates();
-
-  if (selectedPoint != null) {
-    noFill();
-    stroke(#453855);
-    strokeWeight(3);
-    ellipse(selectedPoint.x, selectedPoint.y, 65, 65);
-    noStroke();
-  }
-
-  drawInteractionDetails();
-}
-
-void keyPressed() {
-
-  if (key == CODED) {
-    if (keyCode == RIGHT) {
-      if (currentInteraction < dayInteractions.size() -1) {
-        currentInteraction++;
-        selectedPoint = dayInteractions.get(currentInteraction);
-      }
-    } else if (keyCode == LEFT) {
-      if (currentInteraction > 0) {
-        currentInteraction--;
-        selectedPoint = dayInteractions.get(currentInteraction);
-      }
-    }
-  } else {
-    if (visibleDates < dates.size()) {
-      visibleDates++;
-      selectedPoint = null;
-      dayInteractions.clear();
-      currentInteraction = -1;
-    }
-  }
+void draw() {
+ 
+ background(#EDEACB);
+ 
+ drawDayGrid();
+ 
+ displayFlowers();
 }
 
 void drawDayGrid() {
-
-  textAlign(CENTER);
-  textSize(18);
+  
+   textAlign(CENTER);
+  textSize(20);
   fill(#456B78);
 
   for (int i = 0; i < days.length; i++) {
 
     float x = dayPositions[i];
 
-    // Weekday label
-    text(days[i], x, 25);
+    text(days[i], x, 40);
 
-    // Vertical grid line
-    stroke(#A9D8DF);
+    stroke(#B7E0E5);
     strokeWeight(1);
-    line(x, 40, x, height);
+    line(x, 60, x, height);
   }
   noStroke();
 }
 
-void drawTimeGrid() {
+void displayFlowers() {
+  
+ for (int d = 0; d < dates.size(); d++) {
+   String currentDate = dates.get(d);
+   ArrayList<DataPoint> dayPoints = new ArrayList<DataPoint>();
+   
+   // collect all interactions for this date
+   for (DataPoint point : points) {
+     if (point.date.equals(currentDate)) {
+       dayPoints.add(point);
+     }
+   }
+   // sorting interactions from earliest to latest
+   for (int i = 0; i< dayPoints.size(); i++) {
+     
+     for (int j = i +1; j < dayPoints.size(); j++) {
+       
+       DataPoint first = dayPoints.get(i);
+       DataPoint second = dayPoints.get(j);
+       
+       if (first.time.compareTo(second.time) > 0) {
+         
+         dayPoints.set(i, second);
+         dayPoints.set(j, first);
+       }
+     }
+   }
+   if (dayPoints.size() > 0) {
+     
+     // find flower center
+     float centreX = dayPoints.get(0).x;
+     
+     // position each week on a separate row
+     int week = (d + 2) / 7;
+     float centreY = 170 + week * 265;
+     
+     // draw one petal for each interaction
+     for (int i = 0; i < dayPoints.size(); i++) {
+       
+       dayPoints.get(i).displayPetal(
+       centreX, centreY, i, dayPoints.size()
+       );
+     }
+     // Draw the date circle in the middle
+     noStroke();
+     fill(#AF9B7F);
+     stroke(#20143E);
+     strokeWeight(1.5);
+     ellipse(centreX, centreY, 65, 65);
 
-  textAlign(LEFT);
-  textSize(12);
-
-  for (int hour = 0; hour < 24; hour += 3) {
-
-    float y = hour * 35;
-
-    //Time label
-    fill(#456B78);
-    text(nf(hour, 2) + ":00", 5, y + 4);
-
-    // Horizontal grid line
-    stroke (#B7E0E5);
-    strokeWeight(1);
-    line(45, y, width, y);
-  }
-  noStroke();
-}
-
-void displayVisibleDates() {
-
-  for (DataPoint point : points) {
-
-    int dateIndex = dates.indexOf(point.date);
-
-    if (dateIndex >= 0 && dateIndex < visibleDates) {
-      point.display();
+     // Display date
+      noStroke();
+      fill(#F7E8D4);
+      textAlign(CENTER, CENTER);
+      textSize(17);
+      text(currentDate, centreX, centreY);
     }
-  }
-}
-
-void selectDate(String selectedDate) {
-
-  dayInteractions.clear();
-
-  for (DataPoint point : points) {
-
-    if (point.date.equals(selectedDate)) {
-      dayInteractions.add(point);
-    }
-  }
-  for (int i = 0; i < dayInteractions.size(); i++) {
-    for (int j = i + 1; j < dayInteractions.size(); j++) {
-
-      DataPoint first = dayInteractions.get(i);
-      DataPoint second = dayInteractions.get(j);
-
-      if (first.time.compareTo(second.time) > 0) {
-        dayInteractions.set(i, second);
-        dayInteractions.set(j, first);
-      }
-    }
-  }
-}
-
-void mousePressed() {
-
-  selectedPoint = null;
-
-  for (int i = points.size() -1; i >= 0; i--) {
-
-    DataPoint point = points.get(i);
-
-    int dateIndex = dates.indexOf(point.date);
-
-    if (dateIndex >= 0 &&
-      dateIndex < visibleDates &&
-      point.isClicked()) {
-
-      selectDate(point.date);   // <-- load interactions for clicked date
-      currentInteraction = 0;   // <-- start at earliest interaction
-
-      if (dayInteractions.size() > 0) {
-        selectedPoint = dayInteractions.get(currentInteraction);
-      }
-      break;
-    }
-  }
-}
-
-void drawInteractionDetails() {
-
-  if (selectedPoint != null) {
-
-    noStroke();
-    fill(255, 245);
-    rect(50, 640, 290, 175, 12);
-
-    fill(#BFBAC6);
-    textAlign(LEFT);
-    textSize(14);
-    text("CONVERSATION DETAILS", 60, 675);
-
-    textSize(20);
-    fill(#674E54);
-    text(selectedPoint.platform, 60, 710);
-
-    textSize(13);
-    fill(#55395A);
-    text(selectedPoint.day + " " + selectedPoint.date, 60, 735);
-    text("Time: " + selectedPoint.time, 60, 755);
-    text("Reason: " + selectedPoint.reason, 60, 780);
-
-    textAlign(LEFT);
-    textSize(11);
-    fill(#151313);
-    text("<- Previous       Next ->", 60, 805);
   }
 }
