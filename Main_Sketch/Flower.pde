@@ -1,4 +1,4 @@
-class DataPoint {
+class Flower {
 
   // Attributes
   float x;
@@ -9,7 +9,7 @@ class DataPoint {
   String reason;
 
   // Constructor
-  DataPoint(float xPosition, String p, String d,
+  Flower(float xPosition, String p, String d,
     String dt, String t, String r) {
 
     x = xPosition;
@@ -21,7 +21,7 @@ class DataPoint {
   }
 
   // Display petal for each interaction
-  void displayPetal(float centreX, float centreY, int i, int total) {
+  void drawPetals(float centreX, float centreY, int i, int total) {
 
     // calculate angle of petal
     float angle = 0 + TWO_PI * i / total;
@@ -42,7 +42,7 @@ class DataPoint {
       img = Phone;
     }
 
-    // Choose petal colour
+    // Petal colours
     if (platform.equals("Messages")) {
       fill(#5AB2B1, 100);
     } else if (platform.equals("Instagram")) {
