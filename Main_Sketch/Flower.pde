@@ -42,36 +42,55 @@ class Flower {
       img = Phone;
     }
 
-    // Petal colours
-    if (platform.equals("Messages")) {
-      fill(#5AB2B1, 100);
-    } else if (platform.equals("Instagram")) {
-      fill(250, 86, 220, 100);
-    } else if (platform.equals("Snapchat")) {
-      fill(250, 244, 43, 100);
-    } else if (platform.equals("WhatsApp")) {
-      fill(91, 232, 84, 100);
-    } else if (platform.equals("Facetime")) {
-      fill(#5F5652, 100);
+    // Petal colours - assigned to reasons
+    
+    // purple
+    if (reason.equals("Gossip")) { 
+      fill(#C76EE8, 100);
+    // orange
+    } else if (reason.equals("Asking question")) {
+      fill(#F0AE4B, 100);
+    // green
+    } else if (reason.equals("Bored- passing time")) {
+      fill(#88ED98, 100);
+    // pink
+    } else if (reason.equals("Responding to")) {
+      fill(#F56FAE, 100);
+    // white
+    } else if (reason.equals("work")) {
+      fill(#F56FAE, 100);
+    // red
+    } else if (reason.equals("Serious")) {
+      fill(#F05C41, 100);
+    // yellow
+    } else if (reason.equals("Tiktoks/Reels/Photo")) {
+      fill(#FFE355, 100);
+    // blue
+    } else if (reason.equals("Emotional dump")) {
+      fill(#5684E5, 100);
+    // teal
+    } else if (reason.equals("Activity")) {
+      fill(#5BE0ED, 100);
+    // dark grey
     } else {
-      fill(250, 86, 45, 100);
-    }
+      fill(#5BE0ED, 100);
+}
 
-    // Rotate around the flower centre
-    pushMatrix();
+// Rotate around the flower centre
+pushMatrix();
 
-    translate(centreX, centreY);
-    rotate(angle);
+translate(centreX, centreY);
+rotate(angle);
 
-    // Draw petal
-    noStroke();
-    ellipse(0, -55, 35, 55);
+// Draw petal
+noStroke();
+ellipse(0, -55, 35, 55);
 
-    // Draw platform image in middle
-    if (img != null) {
-      imageMode(CENTER);
-      image(img, 0, -55, 25, 25);
-    }
-    popMatrix();
-  }
+// Draw platform image in middle
+if (img != null) {
+  imageMode(CENTER);
+  image(img, 0, -55, 25, 25);
+}
+popMatrix();
+}
 }

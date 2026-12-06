@@ -63,7 +63,7 @@ void setup() {
 
 void draw() {
 
-  background(#EDEACB);
+  background(#1D1721);
 
   dayGrid();
 
