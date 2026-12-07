@@ -95,13 +95,13 @@ class Flower {
 
     if (hoveringMouse(centreX, centreY, i, total)) {
       
-      fill (#F2F0E3, 240);
-      rect(mouseX - 20, mouseY, 130, 60, 12);
+      fill (#F2F0E3, 250);
+      rect(10, 60, 130, 60, 12);
       
       fill(0);
       textSize(15);
-      textAlign(LEFT);
-      text("Time: " + time, mouseX + 10, mouseY + 35);
+      textAlign(CENTER, CENTER);
+      text("Time: " + time, 75, 90);
      
     }
   }
