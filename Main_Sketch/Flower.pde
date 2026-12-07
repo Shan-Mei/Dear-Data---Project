@@ -43,54 +43,71 @@ class Flower {
     }
 
     // Petal colours - assigned to reasons
-    
+
     // purple
-    if (reason.equals("Gossip")) { 
+    if (reason.equals("Gossip")) {
       fill(#C76EE8, 100);
-    // orange
+      // orange
     } else if (reason.equals("Asking question")) {
       fill(#F0AE4B, 100);
-    // green
+      // green
     } else if (reason.equals("Bored- passing time")) {
       fill(#88ED98, 100);
-    // pink
+      // pink
     } else if (reason.equals("Responding to")) {
       fill(#F56FAE, 100);
-    // white
+      // white
     } else if (reason.equals("work")) {
       fill(#F56FAE, 100);
-    // red
+      // red
     } else if (reason.equals("Serious")) {
       fill(#F05C41, 100);
-    // yellow
+      // yellow
     } else if (reason.equals("Tiktoks/Reels/Photo")) {
       fill(#FFE355, 100);
-    // blue
+      // blue
     } else if (reason.equals("Emotional dump")) {
       fill(#5684E5, 100);
-    // teal
+      // teal
     } else if (reason.equals("Activity")) {
       fill(#5BE0ED, 100);
-    // dark grey
+      // dark grey
     } else {
       fill(#5BE0ED, 100);
-}
+    }
 
-// Rotate around the flower centre
-pushMatrix();
+    // Rotate around the flower centre
+    pushMatrix();
 
-translate(centreX, centreY);
-rotate(angle);
+    translate(centreX, centreY);
+    rotate(angle);
 
-// Draw petal
-noStroke();
-ellipse(0, -55, 35, 55);
+    // Draw petal
+    noStroke();
+    ellipse(0, -55, 35, 55);
 
-// Draw platform image in middle
-if (img != null) {
-  imageMode(CENTER);
-  image(img, 0, -55, 25, 25);
-}
-popMatrix();
-}
+    // Draw platform image in middle
+    if (img != null) {
+      imageMode(CENTER);
+      image(img, 0, -55, 25, 25);
+    }
+    popMatrix();
+    
+    if (hoveringMouse(centreX, centreY)) {
+      println(reason);
+    }
+  }
+
+  boolean hoveringMouse(float centreX, float centreY) {
+
+    if (mouseX > centreX - 17.5 &&
+      mouseX < centreX + 17.5 &&
+      mouseY > centreY - 82.5 &&
+      mouseY < centreY - 27.5) {
+        
+        return true;
+    } else {
+      return false; 
+    }
+  }
 }

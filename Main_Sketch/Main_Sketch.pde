@@ -34,7 +34,7 @@ void setup() {
 
     totalPlatforms++;
     println("Total interactions: " + totalPlatforms);  // <-- prints total number of platform interactions
-
+    
     String day = row.getString("Day of week");
     String date = row.getString("Date");
     String time = row.getString("Time");
@@ -133,15 +133,14 @@ void drawFlowers() {
           );
       }
       // Draw the date circle in the middle
-      noStroke();
-      fill(#AF9B7F);
-      stroke(#20143E);
+      fill(#F7F6D9);
+      stroke(#BFB99A);
       strokeWeight(1.5);
       ellipse(centreX, centreY, 65, 65);
 
       // Display date
       noStroke();
-      fill(#F7E8D4);
+      fill(#120F0C);
       textAlign(CENTER, CENTER);
       textSize(17);
       text(currentDate, centreX, centreY);
