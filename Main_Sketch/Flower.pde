@@ -92,22 +92,36 @@ class Flower {
       image(img, 0, -55, 25, 25);
     }
     popMatrix();
-    
-    if (hoveringMouse(centreX, centreY)) {
-      println(reason);
+
+    if (hoveringMouse(centreX, centreY, i, total)) {
+      
+      fill (#F2F0E3, 240);
+      rect(mouseX - 20, mouseY, 130, 60, 12);
+      
+      fill(0);
+      textSize(15);
+      textAlign(LEFT);
+      text("Time: " + time, mouseX + 10, mouseY + 35);
+     
     }
   }
 
-  boolean hoveringMouse(float centreX, float centreY) {
+  boolean hoveringMouse(float centreX, float centreY, int i, int total) {
 
-    if (mouseX > centreX - 17.5 &&
-      mouseX < centreX + 17.5 &&
-      mouseY > centreY - 82.5 &&
-      mouseY < centreY - 27.5) {
-        
-        return true;
+    float angle = 0 + TWO_PI * i / total;
+
+    // calculate petal centre first
+    float petalXPos = centreX + sin(angle) * 55;
+    float petalYPos = centreY - cos(angle) * 55;
+
+    // calculate distance between the petal and mouse
+    float dist = dist(mouseX, mouseY, petalXPos, petalYPos);
+
+    if (dist < 27.5) {
+
+      return true;
     } else {
-      return false; 
+      return false;
     }
   }
 }
