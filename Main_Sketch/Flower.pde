@@ -9,8 +9,7 @@ class Flower {
   String reason;
 
   // Constructor
-  Flower(float xPosition, String p, String d,
-    String dt, String t, String r) {
+  Flower(float xPosition, String p, String d, String dt, String t, String r) {
 
     x = xPosition;
     platform = p;
@@ -76,17 +75,14 @@ class Flower {
       fill(#5BE0ED, 100);
     }
 
-    // Rotate around the flower centre
+    // petal angle around centre
     pushMatrix();
-
     translate(centreX, centreY);
     rotate(angle);
 
-    // Draw petal
     noStroke();
     ellipse(0, -55, 35, 55);
 
-    // Draw platform image in middle
     if (img != null) {
       imageMode(CENTER);
       image(img, 0, -55, 25, 25);
@@ -94,27 +90,24 @@ class Flower {
     popMatrix();
 
     if (hoveringMouse(centreX, centreY, i, total)) {
-      
+      // box in screen corner to contain the time each conversation via platform happened
       fill (#F2F0E3, 250);
       rect(10, 60, 130, 60, 12);
-      
+
       fill(0);
       textSize(15);
       textAlign(CENTER, CENTER);
       text("Time: " + time, 75, 90);
-     
     }
   }
 
+  // checks if mouse position is within each petal
   boolean hoveringMouse(float centreX, float centreY, int i, int total) {
 
-    float angle = 0 + TWO_PI * i / total;
-
-    // calculate petal centre first
+    float angle = TWO_PI * i / total;
     float petalXPos = centreX + sin(angle) * 55;
     float petalYPos = centreY - cos(angle) * 55;
-
-    // calculate distance between the petal and mouse
+    //
     float dist = dist(mouseX, mouseY, petalXPos, petalYPos);
 
     if (dist < 27.5) {

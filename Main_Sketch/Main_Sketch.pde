@@ -7,14 +7,9 @@ PImage Phone;
 
 Table data;
 int totalPlatforms = 0;
-
 ArrayList<Flower> positions = new ArrayList<Flower>();
 ArrayList<String> dates = new ArrayList<String>();
-
-String[] days = {
-  "Mon", "Tues", "Wed", "Thur", "Fri", "Sat", "Sun"
-};
-
+String[] days = {"Mon", "Tues", "Wed", "Thur", "Fri", "Sat", "Sun"};
 int[] dayGridLocation = {75, 225, 375, 525, 675, 825, 975};
 
 void setup() {
@@ -34,7 +29,7 @@ void setup() {
 
     totalPlatforms++;
     println("Total interactions: " + totalPlatforms);  // <-- prints total number of platform interactions
-    
+
     String day = row.getString("Day of week");
     String date = row.getString("Date");
     String time = row.getString("Time");
@@ -56,7 +51,6 @@ void setup() {
       }
     }
     Flower position = new Flower(x, platform, day, date, time, reason);
-
     positions.add(position);
   }
 }
@@ -65,12 +59,11 @@ void draw() {
 
   background(#1D1721);
 
-  dayGrid();
-
+  grid();
   drawFlowers();
 }
 
-void dayGrid() {
+void grid() {
 
   textAlign(CENTER);
   textSize(20);
@@ -81,7 +74,6 @@ void dayGrid() {
     float x = dayGridLocation[i];
 
     text(days[i], x, 40);
-
     stroke(#B7E0E5);
     strokeWeight(1);
     line(x, 60, x, height);
@@ -93,7 +85,7 @@ void drawFlowers() {
 
   for (int d = 0; d < dates.size(); d++) {
     String currentDate = dates.get(d);
-    ArrayList<Flower> dayPosition = new ArrayList<Flower>(); // Empty arraylist for dayPosition
+    ArrayList<Flower> dayPosition = new ArrayList<Flower>();
 
     // collect all interactions for this date
     for (Flower position : positions) {
@@ -101,7 +93,7 @@ void drawFlowers() {
         dayPosition.add(position);
       }
     }
-    // sorting interactions from earliest to latest
+    // sorting interactions in chronological order
     for (int i = 0; i< dayPosition.size(); i++) {
 
       for (int j = i +1; j < dayPosition.size(); j++) {
@@ -118,27 +110,21 @@ void drawFlowers() {
     }
     if (dayPosition.size() > 0) {
 
-      // find flower center
       float centreX = dayPosition.get(0).x;
 
-      // position each week on a separate row
       int week = (d + 2) / 7;
       float centreY = 170 + week * 265;
 
-      // draw one petal for each interaction
       for (int i = 0; i < dayPosition.size(); i++) {
 
-        dayPosition.get(i).drawPetals(
-          centreX, centreY, i, dayPosition.size()
-          );
+        dayPosition.get(i).drawPetals(centreX, centreY, i, dayPosition.size());
       }
-      // Draw the date circle in the middle
+      // the date in the middle of circle in flower center
       fill(#F7F6D9);
       stroke(#BFB99A);
       strokeWeight(1.5);
       ellipse(centreX, centreY, 65, 65);
 
-      // Display date
       noStroke();
       fill(#120F0C);
       textAlign(CENTER, CENTER);
