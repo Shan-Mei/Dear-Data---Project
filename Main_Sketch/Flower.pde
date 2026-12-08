@@ -45,34 +45,34 @@ class Flower {
 
     // purple
     if (reason.equals("Gossip")) {
-      fill(#C76EE8, 100);
+      fill(#C76EE8, 200);
       // orange
     } else if (reason.equals("Asking question")) {
-      fill(#F0AE4B, 100);
+      fill(#F0AE4B, 200);
       // green
     } else if (reason.equals("Bored- passing time")) {
-      fill(#88ED98, 100);
+      fill(#88ED98, 200);
       // pink
     } else if (reason.equals("Responding to")) {
-      fill(#F56FAE, 100);
+      fill(#F56FAE, 200);
       // white
     } else if (reason.equals("work")) {
-      fill(#F56FAE, 100);
+      fill(#FFFCFE, 200);
       // red
     } else if (reason.equals("Serious")) {
-      fill(#F05C41, 100);
+      fill(#F05C41, 200);
       // yellow
     } else if (reason.equals("Tiktoks/Reels/Photo")) {
-      fill(#FFE355, 100);
+      fill(#FFE355, 200);
       // blue
     } else if (reason.equals("Emotional dump")) {
-      fill(#5684E5, 100);
+      fill(#5684E5, 200);
       // teal
     } else if (reason.equals("Activity")) {
-      fill(#5BE0ED, 100);
+      fill(#5BE0ED, 200);
       // dark grey
     } else {
-      fill(#5BE0ED, 100);
+      fill(#5E6464, 200);
     }
 
     // petal angle around centre
