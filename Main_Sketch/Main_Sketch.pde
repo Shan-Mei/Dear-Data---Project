@@ -1,3 +1,7 @@
+// https://www.processing.org/reference/ArrayList.html
+  // used to help remove and add items from arrays
+
+
 PImage Messages;
 PImage Instagram;
 PImage Snapchat;
@@ -25,13 +29,13 @@ void setup() {
 
   data = loadTable("data.csv", "header");
 
-  for (TableRow row : data.rows()) {
+  for (TableRow row : data.rows()) {    // https://www.processing.org/reference/TableRow.html
 
     totalPlatforms++;
-    println("Total interactions: " + totalPlatforms);  // <-- prints total number of platform interactions
+    println("Total interactions: " + totalPlatforms);  // <-- prints total number of platform interactions 
 
-    String day = row.getString("Day of week");
-    String date = row.getString("Date");
+    String day = row.getString("Day of week");    // https://processing.org/examples/loadsavetable.html
+    String date = row.getString("Date");            // https://processing.org/reference/Table_rows_.html
     String time = row.getString("Time");
     String platform = row.getString("Platform");
     String reason = row.getString("Reason");
@@ -83,33 +87,18 @@ void grid() {
 
 void drawFlowers() {
 
+ // https://stackoverflow.com/questions/16856554/filtering-an-arraylist-using-an-objects-field
+    // reference to sort flower positions by each different date. eg. one flower = oct
   for (int d = 0; d < dates.size(); d++) {
     String currentDate = dates.get(d);
     ArrayList<Flower> dayPosition = new ArrayList<Flower>();
 
-    // collect all interactions for this date
     for (Flower position : positions) {
       if (position.date.equals(currentDate)) {
         dayPosition.add(position);
       }
     }
-    // sorting interactions in chronological order
-    for (int i = 0; i< dayPosition.size(); i++) {
-
-      for (int j = i +1; j < dayPosition.size(); j++) {
-
-        Flower first = dayPosition.get(i);
-        Flower second = dayPosition.get(j);
-
-        if (first.time.compareTo(second.time) > 0) {
-
-          dayPosition.set(i, second);
-          dayPosition.set(j, first);
-        }
-      }
-    }
-    if (dayPosition.size() > 0) {
-
+   
       float centreX = dayPosition.get(0).x;
 
       int week = (d + 2) / 7;
@@ -130,6 +119,5 @@ void drawFlowers() {
       textAlign(CENTER, CENTER);
       textSize(17);
       text(currentDate, centreX, centreY);
-    }
   }
 }
